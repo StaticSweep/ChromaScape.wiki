@@ -17,4 +17,4 @@ ChromaScape is split into clean modular layers:
 
 ## Diagram
 
-<img width="75%" height="75%" alt="ChromaScape" src="https://github.com/user-attachments/assets/0f30c3fa-31bb-4851-9105-db3310e9dbde" />
+<img width="100%" height="100%" alt="ChromaScape" src="https://github.com/user-attachments/assets/0f30c3fa-31bb-4851-9105-db3310e9dbde" />
