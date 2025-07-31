@@ -1,0 +1,20 @@
+## Welcome to the ChromaScape wiki!
+
+ChromaScape is a **low-level, color-based automation suite for OSRS**, designed for flexibility, precision, and educational use. It provides a modular architecture for building custom automation scripts using virtual input, computer vision, and screen-based interaction.
+
+This project prioritizes code clarity, customizability, and full user control - offering an alternative to bloated or closed-source clients. It also serves as a practical way to learn and apply essential programming principles such as object-oriented design, dependency injection, the single responsibility principle, and more.
+
+# Project Architecture
+
+ChromaScape is split into clean modular layers:
+
+- `controller`: Manages stateful core utilities and safely dispatches them.
+- `base`: Abstract base for all user scripts.
+- `utils.core`: Single-purpose utilities like VirtualMouseUtils, TemplateMatching, etc.
+- `utils.domain`: Feature-level abstractions like ZoneManager, based on multiple core utilities.
+- `web`: Hosts the local UI and handles script serving + the colour picker.
+- `scripts`: This is where you keep your scripts.
+
+## Diagram
+
+<img width="75%" height="75%" alt="ChromaScape" src="https://github.com/user-attachments/assets/0f30c3fa-31bb-4851-9105-db3310e9dbde" />
