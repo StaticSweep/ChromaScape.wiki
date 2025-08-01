@@ -1,6 +1,6 @@
 The `ZoneManager` is a **domain-level utility**, meaning it combines multiple lower-level utilities to provide a higher-level, feature-specific function.
 
-Its purpose is to **dynamically map out key UI zones in Old School RuneScape (OSRS)**, enabling more accurate and efficient detection of color-based objects and image-based sprites across the game screen.
+Its purpose is to **dynamically map out key UI zones**, enabling more accurate and efficient detection of color-based objects and image-based sprites across the game screen.
 
 ### How it works
 
@@ -30,20 +30,20 @@ This is easier for template matching, OCR and colour detection.
 ```java
 controller().zones().getInventorySlots()
 ```
-Will return a list of `Rectangles`, with the index of each corresponding to it's location 0-27, left to right, top to bottom.
-It's 0-27 rather than 1-28 to be easy to iterate through.
+Will return a list of `Rectangles`, with the index of each corresponding to it's location 0-27, left to right then top to bottom.
 
 ### Instructions on use:
 
 You will be able to grab zone elements by using the getters in the `ZoneManager` and inputting a specific key.
+Please find these keys inside `SubZoneMapper`.
 Because `ZoneManager` is stateful (dependant on whether the client is fixed or resizable) you must grab it through the controller.
 
 Examples:
 
 ```java
-Rectangle foo = controller().zones().getInventorySlots();
-Rectangle foo = controller().zones().getMinimap();
-Rectangle foo = controller().zones().getGameView();
-Rectangle foo = controller().zones().getChatTabs();
-Rectangle foo = controller().zones().getCtrlPanel();
+Rectangle foo = controller().zones().getInventorySlots("String key");
+Rectangle foo = controller().zones().getMinimap("String key");
+Rectangle foo = controller().zones().getGameView("String key");
+Rectangle foo = controller().zones().getChatTabs("String key");
+Rectangle foo = controller().zones().getCtrlPanel("String key");
 ```
