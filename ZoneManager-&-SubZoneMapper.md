@@ -2,7 +2,7 @@ The `ZoneManager` is a **domain-level utility**, meaning it combines multiple lo
 
 Its purpose is to **dynamically map out key UI zones**, enabling more accurate and efficient detection of color-based objects and image-based sprites across the game screen.
 
-### How it works
+## How it works
 
 1. **Initial Zone Detection (Template Matching)**  
    The `ZoneManager` first runs **template matching** to locate major UI components:
@@ -32,10 +32,10 @@ controller().zones().getInventorySlots()
 ```
 Will return a list of `Rectangles`, with the index of each corresponding to it's location 0-27, left to right then top to bottom.
 
-### Instructions on use:
+## Instructions on use:
 
 You will be able to grab zone elements by using the getters in the `ZoneManager` and inputting a specific key.
-Please find these keys inside `SubZoneMapper`.
+**Please find these keys inside `SubZoneMapper`.**
 Because `ZoneManager` is stateful (dependant on whether the client is fixed or resizable) you must grab it through the controller.
 
 Examples:
