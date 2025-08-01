@@ -1,18 +1,18 @@
 For this I'll use the example demo script `DemoWineScript`.
-Every script in ChromaScape extends BaseScript and implements a looping method called cycle(). The web UI will automatically detect and list any class you create in the scripts package.
+Every script in ChromaScape extends BaseScript and implements a looping method called cycle(). The web UI automatically detects and lists any classes you create in the scripts package.
 
 Feel free to look at the complete `DemoWineScript` in the scripts folder if you get stuck.
 
 # Part 1: Template
 
-## 1. File placement
+### 1. File placement
 Navigate to:
 ```
-src/main/java/com/chromascape/scripts.
+src/main/java/com/chromascape/scripts
 ```
 This is where all of your scripts should live. The web UI scans this directory to populate the script selection side bar.
 
-## 2. Creating the class
+### 2. Creating the class
 Create a public class and have it extend the BaseScript.
 ```java
 public class DemoWineScript extends BaseScript { 
@@ -20,7 +20,7 @@ public class DemoWineScript extends BaseScript {
 }
 ```
 
-## 3. The constructor
+### 3. The constructor
 Create a matching Constructor and save the logger to a instance variable, it should look something like this:
 ```java
 private final LogService logger;
@@ -31,9 +31,9 @@ public DemoWineScript(boolean isFixed, int duration, LogService logger) {
   }
 ```
 
-NOTE: We must save the logger outside of the constructor to be able to call its instance.
+NOTE: We save the logger as an instance variable to use it throughout the script's lifecycle for logging events and debugging.
 
-## 4. Bot logic
+### 4. Bot logic
 Override the cycle() routine.
 
 ```java
@@ -44,18 +44,18 @@ Override the cycle() routine.
   }
 ```
 
-We will put all of our bot logic inside the cycle and when it runs, it will repeat until stop() is called, or if the time duration is met.
+All bot logic should go inside cycle(). This method runs repeatedly until stop() is called or the script duration ends.
 
 # Part 2 Running the script
 Now that you have a script file ready, we should learn how to access it and run it, it'll also help you understand the constructor parameters.
 
-## 1. The entry point
+### 1. The entry point
 Run:
 ```
 src/main/java/com/chromascape/web/ChromaScapeApplication.java
 ```
 
-## 2. Accessing the UI
+### 2. Accessing the UI
 Open a browser and go to:
 ```
 http://localhost:8080/
@@ -66,10 +66,10 @@ This is where you'll click a script on the left hand side, enter the duration, w
 If you've restarted the program, you may also need to refresh the page for it to work.
 
 # Part 3 Clicking an image
-Lets walk though the idea of clicking an image somewhere on screen.
+Let's walk though the idea of clicking an image somewhere on screen.
 We can also make it modular as this is something often repeated.
 
-## 1. Accessing a saved image
+### 1. Accessing a saved image
 You should only ever need to store the path of a saved image, not load the file itself.
 
 To store the image path as a class variable use the following structure:
@@ -82,8 +82,8 @@ src/main/resources/images/user
 ```
 Because it's loaded as a resource.
 
-## 2. Creating the function
-Lets create a function that combines a few utilities to click at a random point within an image.
+### 2. Creating the function
+Let's create a function that combines a few utilities to click at a random point within an image.
 
 ```java
 /**
@@ -117,6 +117,7 @@ Lets create a function that combines a few utilities to click at a random point 
     }
   }
 ```
+`TemplateMatching.match()` takes in 2 images the template and the base and returns the location of the template within the base as a rectangle, if it's found. The third parameter - the threshold is how strict the match should be (~0.08 recommended), the fourth parameter if true will print debug messages.
 
 This example shows you how to get zones from the ZoneManager.
 Specifically the gameView is stored as a buffered image because of its complex shape. Other zones are automatically rectangles.
@@ -127,7 +128,7 @@ Exceptions aren't added to the BaseScript because they're caught locally, when t
 
 Due to its modular nature there are a range of possibilities you have depending on the state of certain Point instances and Rectangles.
 
-# Part 5 Keypresses
+# Part 4 Keypresses
 More information on specific event ID's can be found in the `VirtualKeyboardUtils` class.
 
 ```java
@@ -142,10 +143,10 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
   }
 ```
 
-# Part 6 Clicking a `Rectangle`
+# Part 5 Clicking a `Rectangle`
 Most zones are saved as rectangles (except the gameView). Therefore if you know you want to click a rectangle it's much simpler than having to find out if it exists first.
 
-Lets use inventory slots as an example.
+Let's use inventory slots as an example.
 
 ```java
 /**
@@ -177,3 +178,262 @@ Lets use inventory slots as an example.
 ```
 This function clicks any inventory slot you want, given the number of the slot and the speed of the mouse.
 Creating small and specific bits of code like this will allow you to modularise your bot and increase code reuse.
+
+# The finished product:
+```java
+package com.chromascape.scripts;
+
+import com.chromascape.base.BaseScript;
+import com.chromascape.utils.core.input.Sleeper;
+import com.chromascape.utils.core.input.distribution.ClickDistribution;
+import com.chromascape.utils.core.screen.colour.ColourInstances;
+import com.chromascape.utils.core.screen.topology.ChromaObj;
+import com.chromascape.utils.core.screen.topology.ColourContours;
+import com.chromascape.utils.core.screen.topology.TemplateMatching;
+import com.chromascape.utils.core.screen.window.ScreenManager;
+import com.chromascape.web.logs.LogService;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
+import java.util.List;
+
+/**
+ * DemoWineScript serves as a tutorial and example script to demonstrate how to automate basic tasks
+ * using the ChromaScape framework.
+ *
+ * <p><b>Warning:</b> This script is NOT intended for actual use or to be run at all! Running it may
+ * violate terms of service of the target application and result in a ban.
+ *
+ * <p>The script automates a simplified "wine making" task by interacting with a game UI through
+ * template matching, clicking, and keyboard inputs.
+ */
+public class DemoWineScript extends BaseScript {
+
+  private final LogService logger;
+
+  private static final String grapes = "/images/user/Grapes.png";
+  private static final String jugs = "/images/user/Jug_of_water.png";
+  private static final String dumpBank = "/images/user/Dump_bank.png";
+  private static final String unfermented = "/images/user/Unfermented.png";
+
+  private static final int MAX_ATTEMPTS = 15;
+  private static final int INVENT_SLOT_GRAPES = 13;
+  private static final int INVENT_SLOT_JUGS = 14;
+
+  private boolean bankFlag = true;
+
+  /**
+   * Constructs a BaseScript.
+   *
+   * @param isFixed whether the client UI is fixed or resizable
+   * @param duration the total runtime of the script in minutes
+   * @param logger the logging service for recording events and progress
+   */
+  public DemoWineScript(boolean isFixed, int duration, LogService logger) {
+    super(isFixed, duration, logger);
+    this.logger = logger;
+  }
+
+  /**
+   * The core logic of the script.
+   *
+   * <p>This method is called repeatedly in a loop by {@link #run()} for the specified duration.
+   * Subclasses must override this method to implement their specific bot behavior.
+   *
+   * <p>Note: This method is called synchronously on the running thread.
+   */
+  @Override
+  protected void cycle() {
+    if (bankFlag) {
+      clickBank(); // Open the bank once at the start of the script
+      Sleeper.waitRandomMillis(700, 900);
+      bankFlag = false;
+      // Cannot start in bank because UI needs to initialise
+    }
+
+    clickImage(grapes, "fast", 0.07); // Take out grapes
+    Sleeper.waitRandomMillis(300, 600);
+
+    clickImage(jugs, "slow", 0.065); // Take out water jugs
+    Sleeper.waitRandomMillis(400, 500);
+
+    pressEscape(); // Exit bank UI
+    Sleeper.waitRandomMillis(600, 800);
+
+    clickInventSlot(INVENT_SLOT_JUGS, "fast"); // Click the jugs of water in the inventory
+    Sleeper.waitRandomMillis(400, 800);
+
+    clickInventSlot(INVENT_SLOT_GRAPES, "slow"); // Use the jugs on the grapes to start making wine
+    Sleeper.waitRandomMillis(800, 900);
+
+    pressSpace(); // Accept the start button
+    Sleeper.waitRandomMillis(17000, 18000); // Wait for wines to combine
+
+    clickBank(); // Open the bank to drop off items
+    Sleeper.waitRandomMillis(700, 900);
+
+    clickImage(dumpBank, "medium", 0.055); // Put the fermenting wines in the bank to repeat
+    Sleeper.waitRandomMillis(400, 500);
+
+    if (checkIfImageExists(unfermented, 0.055)) { // Repeating because bank is weird
+      controller().mouse().leftClick();
+      Sleeper.waitRandomMillis(600, 800);
+    }
+  }
+
+  /**
+   * Simulates pressing the Escape key by sending the key press and release events to the client
+   * keyboard controller.
+   */
+  private void pressEscape() {
+    controller().keyboard().sendModifierKey(401, "esc");
+    Sleeper.waitRandomMillis(80, 100);
+    controller().keyboard().sendModifierKey(402, "esc");
+  }
+
+  /**
+   * Simulates pressing the Space key by sending the key press and release events to the client
+   * keyboard controller.
+   */
+  private void pressSpace() {
+    controller().keyboard().sendModifierKey(401, "space");
+    Sleeper.waitRandomMillis(300, 500);
+    controller().keyboard().sendModifierKey(402, "space");
+  }
+
+  /**
+   * Attempts to locate and click the purple bank object within the game view. It searches for
+   * purple contours, then clicks a randomly distributed point inside the contour bounding box,
+   * retrying up to a maximum number of attempts. Logs failures and stops the script if unable to
+   * click successfully.
+   */
+  private void clickBank() {
+    List<ChromaObj> purpleObjs;
+    try {
+      purpleObjs =
+          ColourContours.getChromaObjsInColour(
+              controller().zones().getGameView(), ColourInstances.getByName("Purple"));
+    } catch (Exception e) {
+      logger.addLog(e.getMessage());
+      stop();
+      return;
+    }
+
+    if (purpleObjs.isEmpty()) {
+      logger.addLog("No purple objects found");
+      stop();
+      return;
+    }
+
+    Point clickLocation;
+    ChromaObj purpleObject = purpleObjs.get(0);
+
+    int attempts = 0;
+    clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
+    while (!ColourContours.isPointInContour(clickLocation, purpleObject.contour())
+        && attempts < MAX_ATTEMPTS) {
+      clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
+      attempts++;
+    }
+    logger.addLog("Attempts: " + attempts);
+    if (attempts >= MAX_ATTEMPTS) {
+      logger.addLog("Failed to find a valid point in purple contour.");
+      stop();
+      return;
+    }
+
+    try {
+      controller().mouse().moveTo(clickLocation, "medium");
+      controller().mouse().leftClick();
+      logger.addLog("Clicked on purple bank object at " + clickLocation);
+    } catch (Exception e) {
+      logger.addLog(e.getMessage());
+      stop();
+    }
+  }
+
+  /**
+   * Searches for the provided image template within the current game view, then clicks a random
+   * point within the detected bounding box if the match exceeds the defined threshold.
+   *
+   * @param imagePath the BufferedImage template to locate and click within the game view
+   * @param speed the speed that the mouse moves to click the image
+   * @param threshold the openCV threshold to decide if a match exists
+   */
+  private void clickImage(String imagePath, String speed, double threshold) {
+    try {
+      BufferedImage gameView = controller().zones().getGameView();
+      Rectangle boundingBox = TemplateMatching.match(imagePath, gameView, threshold, false);
+
+      if (boundingBox == null || boundingBox.isEmpty()) {
+        logger.addLog("Template match failed: No valid bounding box.");
+        stop();
+        return;
+      }
+
+      Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
+
+      controller().mouse().moveTo(clickLocation, speed);
+      controller().mouse().leftClick();
+      logger.addLog("Clicked on image at " + clickLocation);
+
+    } catch (Exception e) {
+      logger.addLog("clickImage failed: " + e.getMessage());
+      stop();
+    }
+  }
+
+  /**
+   * Clicks a random point within the bounding box of a given inventory slot.
+   *
+   * @param slot the index of the inventory slot to click (0-27)
+   * @param speed the speed that the mouse moves to click the image
+   */
+  private void clickInventSlot(int slot, String speed) {
+    try {
+      Rectangle boundingBox = controller().zones().getInventorySlots().get(slot);
+      if (boundingBox == null || boundingBox.isEmpty()) {
+        logger.addLog("Inventory slot " + slot + " not found.");
+        stop();
+        return;
+      }
+
+      Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
+
+      controller().mouse().moveTo(clickLocation, speed);
+      controller().mouse().leftClick();
+      logger.addLog("Clicked inventory slot " + slot + " at " + clickLocation);
+
+    } catch (Exception e) {
+      logger.addLog("clickInventSlot failed: " + e.getMessage());
+      stop();
+    }
+  }
+
+  /**
+   * Checks if an image exists on the screen and returns a boolean referring to if it was detected.
+   *
+   * @param imagePath the path to the image being searched on screen
+   * @param threshold the openCV threshold to decide if a match exists
+   * @return true if the image exists on screen, else false
+   */
+  private boolean checkIfImageExists(String imagePath, double threshold) {
+    try {
+      BufferedImage gameView = controller().zones().getGameView();
+      Rectangle boundingBox = TemplateMatching.match(imagePath, gameView, threshold, false);
+
+      if (boundingBox == null || boundingBox.isEmpty()) {
+        logger.addLog("Template match failed: No valid bounding box.");
+        return false;
+      }
+
+      return true;
+
+    } catch (Exception e) {
+      logger.addLog("checkIfImageExists failed: " + e.getMessage());
+      stop();
+    }
+    return false;
+  }
+}
+```
