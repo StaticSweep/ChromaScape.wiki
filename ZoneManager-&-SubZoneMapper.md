@@ -43,7 +43,8 @@ Examples:
 ```java
 Rectangle foo = controller().zones().getInventorySlots("String key");
 Rectangle foo = controller().zones().getMinimap("String key");
-Rectangle foo = controller().zones().getGameView("String key");
 Rectangle foo = controller().zones().getChatTabs("String key");
 Rectangle foo = controller().zones().getCtrlPanel("String key");
+
+BufferedImage foo = controller().zones().getGameView("String key");
 ```
