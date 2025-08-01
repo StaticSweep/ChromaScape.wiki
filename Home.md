@@ -4,6 +4,24 @@ ChromaScape is a **low-level, color-based automation suite for OSRS**, designed 
 
 This project prioritizes code clarity, customizability, and full user control - offering an alternative to bloated or closed-source clients. It also serves as a practical way to learn and apply essential programming principles such as object-oriented design, dependency injection, the single responsibility principle, and more.
 
+---
+
+## Core Documentation
+
+- [Colour Picker](./Colour-picker.md)  
+  How to take a screenshot, define HSV ranges, and create reusable colour profiles.
+
+- [Making Your First Script](./Making-your-first-script.md)  
+  A beginner-friendly walkthrough of creating and running your first automation script.
+
+- [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper.md)  
+  Explanation of how screen regions are mapped and the quirks of Zones.
+
+- [Contributing Guidelines](./Contributing-guidelines.md)  
+  Code style, structure, licensing, and how to get involved in improving ChromaScape.
+
+---
+
 # Project Architecture
 
 ChromaScape is split into clean modular layers:
