@@ -128,7 +128,72 @@ Exceptions aren't added to the BaseScript because they're caught locally, when t
 
 Due to its modular nature there are a range of possibilities you have depending on the state of certain Point instances and Rectangles.
 
-# Part 4 Keypresses
+# Part 4 Clicking a colour
+In this example we will assume there is a purple object on screen that we must click.
+We will assign a specific number of attempts for the program to find a point in the purple object, else it will throw an error.
+
+```java
+/**
+   * Attempts to locate and click the purple bank object within the game view. It searches for
+   * purple contours, then clicks a randomly distributed point inside the contour bounding box,
+   * retrying up to a maximum number of attempts. Logs failures and stops the script if unable to
+   * click successfully.
+   */
+  private void clickBank() {
+    List<ChromaObj> purpleObjs;
+    try {
+      purpleObjs =
+          ColourContours.getChromaObjsInColour(
+              controller().zones().getGameView(), ColourInstances.getByName("Purple"));
+    } catch (Exception e) {
+      logger.addLog(e.getMessage());
+      stop();
+      return;
+    }
+
+    if (purpleObjs.isEmpty()) {
+      logger.addLog("No purple objects found");
+      stop();
+      return;
+    }
+
+    Point clickLocation;
+    ChromaObj purpleObject = purpleObjs.get(0);
+
+    int attempts = 0;
+    clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
+    while (!ColourContours.isPointInContour(clickLocation, purpleObject.contour())
+        && attempts < MAX_ATTEMPTS) {
+      clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
+      attempts++;
+    }
+    logger.addLog("Attempts: " + attempts);
+    if (attempts >= MAX_ATTEMPTS) {
+      logger.addLog("Failed to find a valid point in purple contour.");
+      stop();
+      return;
+    }
+
+    try {
+      controller().mouse().moveTo(clickLocation, "medium");
+      controller().mouse().leftClick();
+      logger.addLog("Clicked on purple bank object at " + clickLocation);
+    } catch (Exception e) {
+      logger.addLog(e.getMessage());
+      stop();
+    }
+  }
+```
+
+This routine shows how objects of a specific colour are stored as a `ChromaObj`.
+ChromaObj's store an ID, a contour for checking if a point is within it, and a `Rectangle` bounding box to click within.
+It's ideal to check if a point is within the contour as the bounding box isn't often fully inside the object.
+
+`getChromaObjsInColour()` requires a BufferedImage and a ColourObj.
+
+ColourObj's are stored in the `colours/colours.json` file and are created through the web UI's colour picker tool.
+
+# Part 5 Keypresses
 More information on specific event ID's can be found in the `VirtualKeyboardUtils` class.
 
 ```java
@@ -143,7 +208,7 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
   }
 ```
 
-# Part 5 Clicking a `Rectangle`
+# Part 6 Clicking a `Rectangle`
 Most zones are saved as rectangles (except the gameView). Therefore if you know you want to click a rectangle it's much simpler than having to find out if it exists first.
 
 Let's use inventory slots as an example.
