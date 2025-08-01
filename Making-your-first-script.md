@@ -25,9 +25,9 @@ public class DemoWineScript extends BaseScript {
 ### 3. The constructor
 Create a matching Constructor and save the logger to a instance variable, it should look something like this:
 ```java
-private final LogService logger;
+  private final LogService logger;
 
-public DemoWineScript(boolean isFixed, int duration, LogService logger) {
+  public DemoWineScript(boolean isFixed, int duration, LogService logger) {
     super(isFixed, duration, logger);
     this.logger = logger;
   }
@@ -39,7 +39,7 @@ NOTE: We save the logger as an instance variable to use it throughout the script
 Override the cycle() routine.
 
 ```java
-@Override
+  @Override
   protected void cycle() {
     logger.addLog("Hello World!");
     Sleeper.waitRandomMillis(80, 100);
@@ -88,7 +88,7 @@ Because it's loaded as a resource.
 Let's create a function that combines a few utilities to click at a random point within an image.
 
 ```java
-/**
+  /**
    * Searches for the provided image template within the current game view, then clicks a random
    * point within the detected bounding box if the match exceeds the defined threshold.
    *
@@ -135,7 +135,7 @@ In this example we will assume there is a purple object on screen that we must c
 We will assign a specific number of attempts for the program to find a point in the purple object, else it will throw an error.
 
 ```java
-/**
+  /**
    * Attempts to locate and click the purple bank object within the game view. It searches for
    * purple contours, then clicks a randomly distributed point inside the contour bounding box,
    * retrying up to a maximum number of attempts. Logs failures and stops the script if unable to
@@ -199,7 +199,7 @@ ColourObj's are stored in the `colours/colours.json` file and are created throug
 More information on specific event ID's can be found in the `VirtualKeyboardUtils` class.
 
 ```java
-/**
+  /**
    * Simulates pressing the Escape key by sending the key press and release events to the client
    * keyboard controller.
    */
@@ -216,7 +216,7 @@ Most zones are saved as rectangles (except the gameView). Therefore if you know 
 Let's use inventory slots as an example.
 
 ```java
-/**
+  /**
    * Clicks a random point within the bounding box of a given inventory slot.
    *
    * @param slot the index of the inventory slot to click (0-27)
