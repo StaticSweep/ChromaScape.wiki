@@ -31,7 +31,7 @@ controller().zones().getGameView()
 Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and is ideal for operations like template matching, OCR, and color detection.
 
 ```java
-controller().zones().getInventorySlots()
+controller().zones().getInventorySlots().get(27)
 ```
 Returns a **`List<Rectangle>`** representing each inventory slot, indexed 0–27 from **left to right**, then **top to bottom**.
 
