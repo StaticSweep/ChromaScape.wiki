@@ -8,16 +8,16 @@ This project prioritizes code clarity, customizability, and full user control - 
 
 ## Core Documentation
 
-- [Colour Picker](./Colour-picker.md)  
+- [Colour Picker](./Colour-picker)  
   How to take a screenshot, define HSV ranges, and create reusable colour profiles.
 
-- [Making Your First Script](./Making-your-first-script.md)  
+- [Making Your First Script](./Making-your-first-script)  
   A beginner-friendly walkthrough of creating and running your first automation script.
 
-- [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper.md)  
+- [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper)  
   Explanation of how screen regions are mapped and the quirks of Zones.
 
-- [Contributing Guidelines](./Contributing-guidelines.md)  
+- [Contributing Guidelines](./Contributing-guidelines)  
   Code style, structure, licensing, and how to get involved in improving ChromaScape.
 
 ---
