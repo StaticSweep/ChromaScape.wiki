@@ -55,3 +55,8 @@ Rectangle invSlot5 = controller().zones().getInventorySlots().get(5);
 
 BufferedImage gameView = controller().zones().getGameView();
 ```
+
+**Taking a screenshot of a zone**
+```java
+BufferedImage screenshot = ScreenManager.captureZone(invSlot5)
+```
