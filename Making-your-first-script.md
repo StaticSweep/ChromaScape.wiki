@@ -3,7 +3,7 @@ Every script in ChromaScape extends BaseScript and implements a looping method c
 
 Feel free to look at the complete `DemoWineScript` in the scripts folder if you get stuck.
 
-If you hover over a function/class in intellij, it shows you the javaDocs which will show you the ins and outs of it all. Take advantage of this if you feel stuck.
+Pro tip: If you hover over a function/class in intellij, it shows you the javaDocs which will show you the ins and outs of it all. Take advantage of this if you feel stuck.
 
 # Part 1: Template
 
