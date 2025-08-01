@@ -1,50 +1,57 @@
-The `ZoneManager` is a **domain-level utility**, meaning it combines multiple lower-level utilities to provide a higher-level, feature-specific function.
+The `ZoneManager` is a **domain-level utility**, meaning it combines multiple focused utilities to produce a higher-level, feature-specific function.
 
-Its purpose is to **dynamically map out key UI zones**, enabling more accurate and efficient detection of color-based objects and image-based sprites across the game screen.
+Its purpose is to **dynamically map out key UI zones**, enabling more accurate and efficient detection of color-based objects and image-based sprites on the game screen.
+
+---
 
 ## How it works
 
 1. **Initial Zone Detection (Template Matching)**  
-   The `ZoneManager` first runs **template matching** to locate major UI components:
+   The `ZoneManager` uses **template matching** to locate core UI regions:
    - **Control panel** (inventory, tabs, etc.)
    - **Mini-map area** (orbs, compass, map)
    - **Chatbox**
-   - **Game view** (calculated as the remaining area after excluding the above zones)
+   - **Game view** (calculated as the remaining screen space after subtracting the above)
 
 2. **Zone Expansion (SubZoneMapper)**  
-   After the core regions are located, `ZoneManager` uses the helper class `SubZoneMapper` to define additional sub-zones within each region. These sub-zones are generated using **predefined offsets** relative to the parent zone.
+   Once the main regions are identified, `ZoneManager` uses the helper class `SubZoneMapper` to map additional sub-zones within each. These are derived using **hardcoded offsets** relative to the parent region.
 
 3. **Final Output**  
    The result is a `Map<String, Rectangle>`:
-   - The `String` key represents a **named zone**, e.g., `"hpText"`.
-   - The `Rectangle` value gives the **exact screen location**, e.g., `new Rectangle(zone.x + 4, zone.y + 55, 20, 13)`.
+   - The `String` key is a **semantic name**, e.g., `"hpText"`.
+   - The `Rectangle` represents an **exact screen region**, e.g., `new Rectangle(zone.x + 4, zone.y + 55, 20, 13)`.
 
-## The outliers
+---
+
+## Notable Outliers
 
 ```java
 controller().zones().getGameView()
 ```
-Will return a fresh screenshot of specifically the game view as a `BufferedImage`, which is often not a clean rectangle.
-This is easier for template matching, OCR and colour detection.
+Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and is ideal for operations like template matching, OCR, and color detection.
 
 ```java
 controller().zones().getInventorySlots()
 ```
-Will return a list of `Rectangles`, with the index of each corresponding to it's location 0-27, left to right then top to bottom.
+Returns a **`List<Rectangle>`** representing each inventory slot, indexed 0–27 from **left to right**, then **top to bottom**.
 
-## Instructions on use:
+---
 
-You will be able to grab zone elements by using the getters in the `ZoneManager` and inputting a specific key.
-**Please find these keys inside `SubZoneMapper`.**
-Because `ZoneManager` is stateful (dependant on whether the client is fixed or resizable) you must grab it through the controller.
+## Usage Instructions
 
-Examples:
+Access all mapped zones via `ZoneManager`'s public getters using their associated string keys.
+
+> **Zone keys such as "hpText" are defined in `SubZoneMapper`.**
+
+Because `ZoneManager` is **stateful** (e.g., depends on fixed vs resizable client), you must access it through the controller.
+
+### Examples
 
 ```java
-Rectangle foo = controller().zones().getInventorySlots("String key");
-Rectangle foo = controller().zones().getMinimap("String key");
-Rectangle foo = controller().zones().getChatTabs("String key");
-Rectangle foo = controller().zones().getCtrlPanel("String key");
+Rectangle hp = controller().zones().getCtrlPanel("hpText");
+Rectangle runOrb = controller().zones().getMinimap("runOrb");
+Rectangle chatbox = controller().zones().getChatTabs("chat");
+Rectangle invSlot5 = controller().zones().getInventorySlots().get(5);
 
-BufferedImage foo = controller().zones().getGameView("String key");
+BufferedImage gameView = controller().zones().getGameView();
 ```
