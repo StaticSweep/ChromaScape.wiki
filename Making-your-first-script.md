@@ -1,5 +1,3 @@
-## Making your first script
-
 For this I'll use the example demo script `DemoWineScript`.
 Every script in ChromaScape extends BaseScript and implements a looping method called cycle(). The web UI will automatically detect and list any class you create in the scripts package.
 
@@ -143,3 +141,39 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
     controller().keyboard().sendModifierKey(402, "esc");
   }
 ```
+
+# Part 6 Clicking a `Rectangle`
+Most zones are saved as rectangles (except the gameView). Therefore if you know you want to click a rectangle it's much simpler than having to find out if it exists first.
+
+Lets use inventory slots as an example.
+
+```java
+/**
+   * Clicks a random point within the bounding box of a given inventory slot.
+   *
+   * @param slot the index of the inventory slot to click (0-27)
+   * @param speed the speed that the mouse moves to click the image
+   */
+  private void clickInventSlot(int slot, String speed) {
+    try {
+      Rectangle boundingBox = controller().zones().getInventorySlots().get(slot);
+      if (boundingBox == null || boundingBox.isEmpty()) {
+        logger.addLog("Inventory slot " + slot + " not found.");
+        stop();
+        return;
+      }
+
+      Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
+
+      controller().mouse().moveTo(clickLocation, speed);
+      controller().mouse().leftClick();
+      logger.addLog("Clicked inventory slot " + slot + " at " + clickLocation);
+
+    } catch (Exception e) {
+      logger.addLog("clickInventSlot failed: " + e.getMessage());
+      stop();
+    }
+  }
+```
+This function clicks any inventory slot you want, given the number of the slot and the speed of the mouse.
+Creating small and specific bits of code like this will allow you to modularise your bot and increase code reuse.
