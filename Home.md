@@ -8,14 +8,14 @@ This project prioritizes code clarity, customizability, and full user control - 
 
 ## Core Documentation
 
-- [Requirements](./Requirements)    
-  General requirements for configuring RuneLite to work with this project.
+- [Making Your First Script](./Making-your-first-script)  
+  A beginner-friendly walkthrough of creating and running your first automation script.
 
 - [Colour Picker](./Colour-picker)  
   How to take a screenshot, define HSV ranges, and create reusable colour profiles.
 
-- [Making Your First Script](./Making-your-first-script)  
-  A beginner-friendly walkthrough of creating and running your first automation script.
+- [Requirements](./Requirements)    
+  General requirements for configuring RuneLite to work with this project.
 
 - [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper)  
   Explanation of how screen regions are mapped and the quirks of Zones.
