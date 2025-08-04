@@ -8,6 +8,9 @@ This project prioritizes code clarity, customizability, and full user control - 
 
 ## Core Documentation
 
+- [Requirements](./Requirements)    
+  General requirements for configuring RuneLite to work with this project.
+
 - [Colour Picker](./Colour-picker)  
   How to take a screenshot, define HSV ranges, and create reusable colour profiles.
 
