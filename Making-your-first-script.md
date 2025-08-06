@@ -84,6 +84,9 @@ src/main/resources/images/user
 ```
 Because it's loaded as a resource.
 
+You can download sprite/item images from the official OSRS wiki: https://oldschool.runescape.wiki/
+> **For bank images you need to crop out the top 10 pixels.**
+
 ### 2. Creating the function
 Let's create a function that combines a few utilities to click at a random point within an image.
 
