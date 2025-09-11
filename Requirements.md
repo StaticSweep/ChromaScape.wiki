@@ -1,5 +1,11 @@
 ChromaScape requires specific client configurations to ensure optimal performance and reliability. Please follow these requirements carefully before running any scripts.
 
+## Windows Scaling
+Windows 10/11 – Set Display Scaling to 100%
+* Right-click on your desktop and select Display settings.
+* Under Scale and layout, find Change the size of text, apps, and other items.
+* From the drop-down menu, select 100%.
+
 ## RuneScape Settings UI Layout
 You should set your UI to be either "Resizable - Classic" or "Fixed - Classic". "Resizable - Modern" will unfortunately not be supported due to template dependencies.
 
