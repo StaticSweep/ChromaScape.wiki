@@ -2,7 +2,7 @@
 
 To take a screenshot:
 
-1. Open the ChromaScape desktop UI.
+1. Open the ChromaScape web UI.
 2. Open your OSRS client.
 3. Activate the `Screenshotter.java` script.
 
