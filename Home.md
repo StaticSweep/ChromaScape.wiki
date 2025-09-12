@@ -33,8 +33,10 @@ ChromaScape is split into clean modular layers:
 - `base`: Abstract base for all user scripts.
 - `utils.core`: Single-purpose utilities like VirtualMouseUtils, TemplateMatching, etc.
 - `utils.domain`: Feature-level abstractions like ZoneManager, based on multiple core utilities.
+- `utils.actions`: Reusable code snippets useful in any script.
 - `web`: Hosts the local UI and handles script serving + the colour picker.
 - `scripts`: This is where you keep your scripts.
+- `api`: API connections such as DAX for the walker.
 
 ## Diagram
 
