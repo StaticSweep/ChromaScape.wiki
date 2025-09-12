@@ -15,7 +15,7 @@ src/main/java/com/chromascape/scripts
 This is where all of your scripts should live. The web UI scans this directory to populate the script selection side bar.
 
 ### 2. Creating the class
-Create a public class and have it extend the BaseScript.
+Create a public class and have it extend the BaseScript. This script should be named the activity you want to bot.
 ```java
 public class DemoWineScript extends BaseScript { 
   //Everything goes inside this from now on
@@ -99,30 +99,26 @@ Let's create a function that combines a few utilities to click at a random point
   private void clickImage(String imagePath, String speed, double threshold) {
     try {
       BufferedImage gameView = controller().zones().getGameView();
-      Rectangle boundingBox = TemplateMatching.match(imagePath, gameView, threshold, false);
+      Point clickLocation = PointSelector.getRandomPointInImage(imagePath, gameView, threshold);
 
-      if (boundingBox == null || boundingBox.isEmpty()) {
-        logger.addLog("Template match failed: No valid bounding box.");
+      if (clickLocation == null) {
+        logger.error("clickImage click location is null");
         stop();
-        return;
       }
-
-      Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
 
       controller().mouse().moveTo(clickLocation, speed);
       controller().mouse().leftClick();
-      logger.addLog("Clicked on image at " + clickLocation);
+      logger.info("Clicked on image at {}", clickLocation);
 
     } catch (Exception e) {
-      logger.addLog("clickImage failed: " + e.getMessage());
+      logger.error("clickImage failed: {}", e.getMessage());
       stop();
     }
   }
 ```
-`TemplateMatching.match()` takes in 2 images the template and the base and returns the location of the template within the base as a rectangle, if it's found. The third parameter - the threshold is how strict the match should be (~0.08 recommended), the fourth parameter if true will print debug messages.
-
 This example shows you how to get zones from the ZoneManager.
 Specifically the gameView is stored as a buffered image because of its complex shape. Other zones are automatically rectangles.
+If a zone is a `Rectangle` you will need to call `BufferedImage img = ScreenManager.captureZone(Rectangle zone);` to save it as a buffered image.
 
 You can see how the stateful utility `mouse` must be accessed through the controller `controller().mouse().leftClick();`
 
@@ -142,58 +138,31 @@ We will assign a specific number of attempts for the program to find a point in 
    * click successfully.
    */
   private void clickBank() {
-    List<ChromaObj> purpleObjs;
+    Point clickLocation = new Point();
     try {
-      purpleObjs =
-          ColourContours.getChromaObjsInColour(
-              controller().zones().getGameView(), ColourInstances.getByName("Purple"));
+      clickLocation =
+          PointSelector.getRandomPointInColour(
+              controller().zones().getGameView(), "Purple", MAX_ATTEMPTS);
     } catch (Exception e) {
-      logger.addLog(e.getMessage());
+      logger.error("Failed while generating bank click location: {}", String.valueOf(e));
       stop();
-      return;
     }
 
-    if (purpleObjs.isEmpty()) {
-      logger.addLog("No purple objects found");
+    if (clickLocation == null) {
+      logger.error("clickBank click location is null");
       stop();
-      return;
-    }
-
-    Point clickLocation;
-    ChromaObj purpleObject = purpleObjs.get(0);
-
-    int attempts = 0;
-    clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
-    while (!ColourContours.isPointInContour(clickLocation, purpleObject.contour())
-        && attempts < MAX_ATTEMPTS) {
-      clickLocation = ClickDistribution.generateRandomPoint(purpleObject.boundingBox());
-      attempts++;
-    }
-    logger.addLog("Attempts: " + attempts);
-    if (attempts >= MAX_ATTEMPTS) {
-      logger.addLog("Failed to find a valid point in purple contour.");
-      stop();
-      return;
     }
 
     try {
       controller().mouse().moveTo(clickLocation, "medium");
       controller().mouse().leftClick();
-      logger.addLog("Clicked on purple bank object at " + clickLocation);
+      logger.info("Clicked on purple bank object at {}", clickLocation);
     } catch (Exception e) {
-      logger.addLog(e.getMessage());
+      logger.error(e.getMessage());
       stop();
     }
   }
 ```
-
-This routine shows how objects of a specific colour are stored as a `ChromaObj`.
-ChromaObj's store an ID, a contour for checking if a point is within it, and a `Rectangle` bounding box to click within.
-It's ideal to check if a point is within the contour as the bounding box isn't often fully inside the object.
-
-`getChromaObjsInColour()` requires a BufferedImage and a ColourObj.
-
-ColourObj's are stored in the `colours/colours.json` file and are created through the web UI's colour picker tool.
 
 # Part 5 Keypresses
 More information on specific event ID's can be found in the `VirtualKeyboardUtils` class.
