@@ -39,7 +39,7 @@ Override the cycle() routine.
   @Override
   protected void cycle() {
     logger.addLog("Hello World!");
-    Sleeper.waitRandomMillis(80, 100);
+    waitRandomMillis(80, 100);
   }
 ```
 
@@ -174,7 +174,7 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
    */
   private void pressEscape() {
     controller().keyboard().sendModifierKey(401, "esc");
-    Sleeper.waitRandomMillis(80, 100);
+    waitRandomMillis(80, 100);
     controller().keyboard().sendModifierKey(402, "esc");
   }
 ```
