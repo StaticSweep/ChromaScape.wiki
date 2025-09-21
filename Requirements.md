@@ -9,8 +9,6 @@ Windows 10/11 – Set Display Scaling to 100%
 ## RuneScape Settings UI Layout
 You should set your UI to be either "Resizable - Classic" or "Fixed - Classic". "Resizable - Modern" will unfortunately not be supported due to template dependencies.
 
-> You will also have to select either "Fixed" or "Resizable" in the Web UI before starting your script.
-
 ## RuneLite Entity Hider Plugin
 Purpose: Reduces visual noise and improves detection accuracy by removing unnecessary screen elements.
 
