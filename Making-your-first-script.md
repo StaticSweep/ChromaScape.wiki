@@ -27,8 +27,8 @@ Create a matching Constructor and create the logger, it should look something li
 ```java
   private final Logger logger = LogManager.getLogger(this.getClass().getName());
 
-  public DemoWineScript(boolean isFixed, int duration) {
-    super(isFixed, duration);
+  public DemoWineScript() {
+    super();
   }
 ```
 
