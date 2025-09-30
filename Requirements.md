@@ -9,20 +9,6 @@ Windows 10/11 – Set Display Scaling to 100%
 ## RuneScape Settings UI Layout
 You should set your UI to be either "Resizable - Classic" or "Fixed - Classic". "Resizable - Modern" will unfortunately not be supported due to template dependencies.
 
-## RuneLite Entity Hider Plugin
-Purpose: Reduces visual noise and improves detection accuracy by removing unnecessary screen elements.
-
-### Setup Instructions:
-
-1. Navigate to the RuneLite Plugin Hub
-2. Install and enable the Entity Hider plugin
-3. Configure the plugin to hide non-essential entities such as:
-    * Other players (recommended)
-    * Unnecessary animations or effects (recommended)
-4. Restart RuneLite after configuration
-
-> Note: Hiding relevant entities may cause script failures. Only hide elements that do not interfere with your automation tasks.
-
 ## Display Brightness Configuration
 Purpose: Ensures consistent colour detection across different lighting conditions and monitors.
 
@@ -32,12 +18,8 @@ This standardizes colour values for template matching and HSV detection algorith
 
 > Important: Deviating from this brightness setting may cause colour-based detection methods to fail or behave inconsistently.
 
-## RuneLite Username Display
-Purpose: Takes out your username from the Window Handle (HWND) and allows the program to correctly detect RuneLite.
-
-1. Navigate to RuneLite Settings
-2. Locate the "Show display name in title" option
-3. Ensure this checkbox is UNCHECKED
-4. Apply settings and restart the client
-
-<img width="230" height="409" alt="RSN" src="https://github.com/user-attachments/assets/665a84dc-86eb-472b-9742-6d0862f9569c" />
+## ChromaScape RuneLite settings:
+- Start the program and ensure that the Web UI has loaded
+- Go into the RuneLite Profiles tab
+- Select the new `ChromaScape` profile
+> This will standardise your plugins to work with the project.
