@@ -1,9 +1,11 @@
-For this I'll use the example demo script `DemoWineScript`.
+For this we'll use the example demo script `DemoWineScript`.
+
 Every script in ChromaScape extends BaseScript and implements a looping method called cycle(). The web UI automatically detects and lists any classes you create in the scripts package.
 
 Feel free to look at the complete `DemoWineScript` in the scripts folder if you get stuck.
 
-Pro tip: If you hover over a function/class in intellij, it shows you the javaDocs which will show you the ins and outs of it all. Take advantage of this if you feel stuck.
+**Pro tip!** If you hover over a function/class in intellij, it shows you its documentation (JavaDocs) and usage guidelines (JavaDocs). Take advantage of this if you feel stuck. Our developers have gone to great lengths to ensure that code is well documented.
+> Make sure you've completed the [Requirements](https://github.com/StaticSweep/ChromaScape/wiki/Requirements) section before running your scripts.
 
 # Part 1: Template
 
