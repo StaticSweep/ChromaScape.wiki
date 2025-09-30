@@ -43,7 +43,7 @@ Override the cycle() routine.
   }
 ```
 
-All bot logic should go inside cycle(). This method runs repeatedly until stop() is called or the script duration ends.
+All bot logic should go inside cycle(). This method runs repeatedly until stop() is called.
 
 # Part 2 Running the script
 Now that you have a script file ready, we should learn how to access it and run it, it'll also help you understand the constructor parameters.
@@ -60,7 +60,7 @@ Open a browser and go to:
 http://localhost:8080/
 ```
 Once the application loads (may take a minute), you should be greeted with the web UI.
-This is where you'll click a script on the left hand side, enter the duration, whether your application (osrs in this example) is fixed or resizable, and then hit start.
+This is where you'll click a script on the left hand side then click start.
 
 If you've restarted the program, you may also need to refresh the page for it to work.
 
@@ -116,24 +116,21 @@ Let's create a function that combines a few utilities to click at a random point
     }
   }
 ```
-This example shows you how to get zones from the ZoneManager.
-Specifically the gameView is stored as a buffered image because of its complex shape. Other zones are automatically rectangles.
-If a zone is a `Rectangle` you will need to call `BufferedImage img = ScreenManager.captureZone(Rectangle zone);` to save it as a buffered image.
+- This example shows you how to get zones from the ZoneManager.
+- Specifically the gameView is stored as a buffered image because of its complex shape. Other zones are automatically rectangles.
+- If a zone is a `Rectangle` you will need to call `BufferedImage img = ScreenManager.captureZone(Rectangle zone);` to save it as a buffered image.
+- The Threshold is used when the program looks for an image on the screen, a lower threshold means that the match needs to be more accurate. A threshold of `0.05` is often preferred, with the maximum being `0.15`
+- You can see how the stateful utility `mouse` must be accessed through the controller `controller().mouse().leftClick();`
 
-You can see how the stateful utility `mouse` must be accessed through the controller `controller().mouse().leftClick();`
-
-Exceptions aren't added to the BaseScript because they're caught locally, when there is an exception you must catch it to avoid changing the BaseScript.
-
-Due to its modular nature there are a range of possibilities you have depending on the state of certain Point instances and Rectangles.
+> **Exceptions aren't added to the BaseScript because they're caught locally, when there is an exception you must catch it to avoid changing the BaseScript.**
 
 # Part 4 Clicking a colour
 In this example we will assume there is a purple object on screen that we must click.
-We will assign a specific number of attempts for the program to find a point in the purple object, else it will throw an error.
 
 ```java
   /**
    * Attempts to locate and click the purple bank object within the game view. It searches for
-   * purple contours, then clicks a randomly distributed point inside the contour bounding box,
+   * purple contours, then clicks a randomly distributed point inside the contour,
    * retrying up to a maximum number of attempts. Logs failures and stops the script if unable to
    * click successfully.
    */
@@ -180,7 +177,10 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
 ```
 
 # Part 6 Clicking a `Rectangle`
-Most zones are saved as rectangles (except the gameView). Therefore if you know you want to click a rectangle it's much simpler than having to find out if it exists first.
+- Most zones are saved as rectangles.
+- Rectangle zones are generated dynamically created by the project. e.g. **inventory slots**, **chatbox**, **control panel**, **minimap orbs**.
+- You can access the zones/rectangles through the controller as shown below.
+- Learn more about accessing zones in the [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper) wiki page.
 
 Let's use inventory slots as an example.
 
@@ -216,4 +216,4 @@ This function clicks any inventory slot you want, given the number of the slot a
 Creating small and specific bits of code like this will allow you to modularise your bot and increase code reuse.
 
 # The finished product: 
-https://github.com/StaticSweep/ChromaScape/blob/main/src/main/java/com/chromascape/scripts/DemoWineScript.java
+[DemoWineScript](https://github.com/StaticSweep/ChromaScape/blob/main/src/main/java/com/chromascape/scripts/DemoWineScript.java)
