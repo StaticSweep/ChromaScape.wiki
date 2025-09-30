@@ -115,11 +115,9 @@ Enhancement suggestions are tracked as [GitHub issues](https://github.com/Static
 
 ### Your First Code Contribution
 
-## How to Contribute Code
+#### How to Contribute Code
 
 We encourage contributors to follow this workflow to make collaboration smooth and maintain code quality:
-
-## How to Contribute
 
 1. **Fork the repository** to your own GitHub account.
 
@@ -138,7 +136,7 @@ We encourage contributors to follow this workflow to make collaboration smooth a
 
 8. **Submit only one feature or fix per PR.** Multiple unrelated changes in a single PR may be dismissed to keep reviews manageable.
 
-## Pull Request Guidelines
+#### Pull Request Guidelines
 
 - Provide a clear and descriptive title for your PR.
 - Describe what your PR changes and why.
