@@ -25,7 +25,7 @@ public class DemoWineScript extends BaseScript {
 ### 3. The constructor
 Create a matching Constructor and create the logger, it should look something like this:
 ```java
-  private final Logger logger = LogManager.getLogger(this.getClass().getName());
+  private final Logger logger = LogManager.getLogger(DemoWineScript.class);
 
   public DemoWineScript() {
     super();
