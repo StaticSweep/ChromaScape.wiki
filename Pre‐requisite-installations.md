@@ -77,3 +77,5 @@ This process will generate the necessary template files for ChromaScape's visual
 ## Running ChromaScape
 
 Once you have completed the above steps, you are ready to run ChromaScape from **IntelliJ IDEA**.
+
+Next, you should check out [Making Your First Script](https://github.com/StaticSweep/ChromaScape/wiki/Making-your-first-script) and [Requirements](https://github.com/StaticSweep/ChromaScape/wiki/Requirements)
