@@ -28,7 +28,7 @@ Its purpose is to **dynamically map out key UI zones**, enabling more accurate a
 ```java
 controller().zones().getGameView()
 ```
-Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and is ideal for operations like template matching, OCR, and colour detection.
+Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and is ideal for operations like template matching and colour detection.
 
 ```java
 controller().zones().getInventorySlots().get(27)
