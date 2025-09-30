@@ -6,10 +6,6 @@ To take a screenshot:
 2. Open your OSRS client.
 3. Activate the `Screenshotter.java` script.
 
-> **Note:**  
-> The script will exit early from the `cycle()` loop, so the duration does **not** matter.  
-> However, make sure to select the correct UI mode—**Fixed** or **Resizable**—as required.
-
 Once the script completes, a temporary screenshot will be saved to the `output/` directory as `original.png`.  
 You **do not** need to modify this file.
 
@@ -20,7 +16,8 @@ You **do not** need to modify this file.
 In the web UI:
 
 1. Click the **Colour Picker** button in the top-right corner.
-2. Adjust the HSV sliders to isolate your desired colour.
+2. Push the `min` HSV sliders up until your colour almost disappears.
+3. Push the `max` HSV sliders down until your colour is isolated
 3. Give your colour a name and submit it.
 
 Once submitted, your named colour is now usable.  
