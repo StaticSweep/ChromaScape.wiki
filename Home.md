@@ -8,7 +8,7 @@ This project prioritizes code clarity, customizability, and full user control - 
 
 ## Core Documentation
 - [Pre-requisite installations](Pre‐requisite-installations)  
-  A ground-up tutorial on what to install and why!
+  A ground-up tutorial on what to install and how!
 
 - [Making Your First Script](./Making-your-first-script)  
   A beginner-friendly walkthrough of creating and running your first automation script.
