@@ -129,6 +129,8 @@ Let's create a function that combines a few utilities to click at a random point
 # Part 4 Clicking a colour
 In this example we will assume there is a purple object on screen that we must click.
 
+**EXAMPLES: Highlighting a bank object or NPC purple, using RuneLite's highlight feature (shift + right click)**
+
 ```java
   /**
    * Attempts to locate and click the purple bank object within the game view. It searches for
