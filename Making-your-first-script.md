@@ -48,7 +48,7 @@ Override the cycle() routine.
 All bot logic should go inside cycle(). This method runs repeatedly until stop() is called.
 
 # Part 2 Running the script
-Now that you have a script file ready, we should learn how to access it and run it, it'll also help you understand the constructor parameters.
+Now that you have a script file ready, we should learn how to access it and run it.
 
 ### 1. The entry point
 Run:
