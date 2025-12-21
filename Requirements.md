@@ -19,7 +19,9 @@ This standardizes colour values for template matching and HSV detection algorith
 > Important: Deviating from this brightness setting may cause colour-based detection methods to fail or behave inconsistently.
 
 ## ChromaScape RuneLite settings:
-- Start the program and ensure that the Web UI has loaded
-- Go into the RuneLite Profiles tab
-- Select the new `ChromaScape` profile
+- Start the program see the [Making Your First Script](./Making-your-first-script) page for instructions.
+- Ensure that the Web UI has loaded.
+- Click the wrench in the top right sidebar in RuneLite.
+- Click the RuneLite Profiles icon, with the image of two people.
+- Select the new `ChromaScape` profile by double clicking it.
 > This will standardise your plugins to work with the project.
