@@ -25,3 +25,10 @@ This standardizes colour values for template matching and HSV detection algorith
 - Click the RuneLite Profiles icon, with the image of two people.
 - Select the new `ChromaScape` profile by double clicking it.
 > This will standardise your plugins to work with the project.
+
+## Setup XP bar to permanent:
+> Super useful for tracking state and knowing when a skilling related action has been completed.
+- Right click the "XP" button near your minimap.
+- Click setup XP drops.
+- Set the values as shown below.
+<img width="486" height="330" alt="Screenshot 2025-12-25 204434" src="https://github.com/user-attachments/assets/7eb4feb0-5ae2-46a1-bb06-f51c553155c2" />
