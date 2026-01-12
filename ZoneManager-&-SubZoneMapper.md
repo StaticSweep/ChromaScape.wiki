@@ -48,9 +48,9 @@ Because `ZoneManager` is **stateful** (e.g., depends on fixed vs resizable clien
 ### Examples
 
 ```java
-Rectangle hp = controller().zones().getCtrlPanel("hpText");
-Rectangle runOrb = controller().zones().getMinimap("runOrb");
-Rectangle chatbox = controller().zones().getChatTabs("chat");
+Rectangle hp = controller().zones().getCtrlPanel().get("hpText");
+Rectangle runOrb = controller().zones().getMinimap().get("runOrb");
+Rectangle chatbox = controller().zones().getChatTabs().get("chat");
 Rectangle invSlot5 = controller().zones().getInventorySlots().get(5);
 
 BufferedImage gameView = controller().zones().getGameView();
