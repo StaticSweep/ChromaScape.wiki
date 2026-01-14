@@ -1,7 +1,5 @@
 ## Welcome to the ChromaScape wiki!
 
-ChromaScape is a **low-level, colour-based automation suite for OSRS**, designed for flexibility, precision, and educational use. It provides a modular architecture for building custom automation scripts using virtual input, computer vision, and screen-based interaction.
-
 This project prioritizes code clarity, customizability, and full user control - offering an alternative to bloated or closed-source clients. It also serves as a practical way to learn and apply essential programming principles such as object-oriented design, dependency injection, the single responsibility principle, and more.
 
 ---
