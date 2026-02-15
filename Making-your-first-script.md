@@ -24,20 +24,18 @@ public class DemoWineScript extends BaseScript {
 }
 ```
 
-### 3. The constructor
-Create a matching Constructor and create the logger, it should look something like this:
+### 3. The Logger
+Create a logger as shown below to type something out to the UI/terminal:
 ```java
   private final Logger logger = LogManager.getLogger(DemoWineScript.class);
-
-  public DemoWineScript() {
-    super();
-  }
 ```
 
 ### 4. Bot logic
 Override the cycle() routine.
 
 ```java
+  private final Logger logger = LogManager.getLogger(DemoWineScript.class);
+  
   @Override
   protected void cycle() {
     logger.addLog("Hello World!");
