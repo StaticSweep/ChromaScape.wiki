@@ -20,6 +20,9 @@ This project prioritizes code clarity, customizability, and full user control - 
 - [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper)  
   Explanation of how screen regions are mapped and the quirks of Zones.
 
+- [Discord Notifications from your own scripts](./Discord-Notifier)  
+  With less than 5 minutes of setup, you can send yourself notifications from within your own scripts.
+
 - [Contributing Guidelines](./Contributing-guidelines)  
   Code style, structure, licensing, and how to get involved in improving ChromaScape.
 
