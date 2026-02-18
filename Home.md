@@ -4,30 +4,6 @@ This project prioritizes code clarity, customizability, and full user control - 
 
 ---
 
-## Core Documentation
-- [Pre-requisite installations](Pre‐requisite-installations)  
-  A ground-up tutorial on what to install and how!
-
-- [Making Your First Script](./Making-your-first-script)  
-  A beginner-friendly walkthrough of creating and running your first automation script.
-
-- [Requirements](./Requirements)    
-  General requirements for configuring RuneLite to work with this project.
-
-- [Colour Picker](./Colour-picker)  
-  How to take a screenshot, define HSV ranges, and create reusable colour profiles.
-
-- [ZoneManager & SubZoneMapper](./ZoneManager-&-SubZoneMapper)  
-  Explanation of how screen regions are mapped and the quirks of Zones.
-
-- [Discord Notifications from your own scripts](./Discord-Notifier)  
-  With less than 5 minutes of setup, you can send yourself notifications from within your own scripts.
-
-- [Contributing Guidelines](./Contributing-guidelines)  
-  Code style, structure, licensing, and how to get involved in improving ChromaScape.
-
----
-
 # Project Architecture
 
 ChromaScape is split into clean modular layers:
