@@ -1,30 +1,50 @@
-## Preamble:
+## Table of Contents
+- [Preamble](#preamble)
+- [Scenario](#scenario)
+- [States](#states)
+- [High-Level Pseudocode Plan](#high-level-pseudocode-plan)
+- [Implementation Breakdown](#implementation-breakdown)
+  - [Clicking Obstacles (Moving Objects)](#clicking-obstacles-moving-objects)
+  - [Clicking Marks of Grace](#clicking-marks-of-grace)
+  - [Waiting for XP Change (Progress Tracking)](#waiting-for-xp-to-change-state-tracking)
+  - [What if the Obstacle isn't Visible...](#what-if-the-obstacle-isnt-visible)
+  - [Recovery Logic (Lost State)](#recovery-logic-lost-state)
+- [Putting It All Together: The Final cycle()](#putting-it-all-together-the-final-cycle)
+- [Further Reading](#further-reading)
+  - [Bibliography](#bibliography)
+
+## Preamble
 **In this guide you'll learn how to:**
 - Mentally frame a botting activity, to think critically about how to solve a complex problem.
 - Design a plan for a state machine, considering several conditions that the bot can expect.
-- Optimise code to prevent duplication, by practicing "Clean Code" and the "Single Responsibility Principle"
+- Optimise code to prevent duplication, by practicing "Clean Code" and the "Single Responsibility Principle".
 - Create a robust script with reasonable error handling, as a result of considering each "state".
 
-## Scenario:
-We are going to create an Agility script that clicks on obstacles and picks up Marks of Grace and works on several courses with minimal change. \
-We'll use a plugin called "Rooftop Agility Improved", this plugin will only highlight the next clickable obstacle and Marks of Grace. \
-When there is a mark of grace on the same roof as you, it will stop highlighting the next obstacle, therefore the bot will only see the Mark of Grace. \
+## Scenario
+We are going to create an Agility script that clicks on obstacles and picks up Marks of Grace and works on several courses with minimal changes. 
+
+We'll use a plugin called "**Rooftop Agility Improved**", this plugin will only highlight the next clickable obstacle and Marks of Grace.
+
+When there is a Mark of Grace on the same roof as you, it will stop highlighting the next obstacle, therefore the bot will only see the Mark of Grace.
+
 Presumably when neither is present -> the bot is lost, either by falling off or somehow clicking out of range (remember this).
 
-## States:
->Think about what states the bot could be in while it runs.
+## States
+
+> [!TIP]
+> Think what states the bot could be in while it runs.
 
 #### State 1: Obstacle AND Mark of Grace Detected
-- **Condition:** The Mark has spawned on the next roof.
+- **Condition:** The Mark of Grace has spawned on the next roof.
 - **Action:** The bot will click the Obstacle to cross over.
-  - (Do not click the Mark yet, or the pathing will break)
+  - (Do not click the Mark of Grace yet, or the pathing will break)
 
 #### State 2: Obstacle Only Detected
-- **Condition:** Standard course progression; no Marks nearby.
+- **Condition:** Standard course progression; no Marks of Grace nearby.
 - **Action:** The bot will click the Obstacle.
 
 #### State 3: Mark of Grace Only Detected
-- **Condition:** You have landed on a roof with a Mark. 
+- **Condition:** You have landed on a roof with a Mark of Grace. 
   - The plugin has intentionally hidden the next obstacle's highlight.
 - **Action:** The bot will click the Mark of Grace to pick it up.
 
@@ -32,7 +52,7 @@ Presumably when neither is present -> the bot is lost, either by falling off or 
 - **Condition:** The bot has fallen off the course, misclicked, or the plugin failed to render.
 - **Action:** The bot is "lost" and will try to walk back to the course's reset/start tile.
 
-## Pseudocode Planning
+## High-Level Pseudocode Plan
 
 Now that we understand the environment and the states our bot needs to handle, we can create a clear, high level plan. 
 
@@ -53,7 +73,7 @@ REPEAT EVERY CYCLE:
 2. [EVALUATE ENVIRONMENT]
    IF (Obstacle is NOT on screen):
        IF (Mark of Grace is on screen):
-           Action: Pick up Mark
+           Action: Pick up Mark of Grace
            Wait: Until Obstacle reappears
        ELSE:
            Action: Walk to Course Start
@@ -70,14 +90,16 @@ REPEAT EVERY CYCLE:
 -----------------------------------------------------------------------
 ```
 
-## Clicking an Obstacle:
-Since obstacles can be moving when we attempt to click them which can cause the bot to misclick. \
-We will need to repeatedly attempt to click it until it triggers a red click/red X. \
+## Implementation Breakdown
+
+### Clicking Obstacles (Moving Objects)
+Since obstacles can be moving when we attempt to click them, it is possible the bot will misclick. \
+We will need to repeatedly attempt to click the obstacle until it triggers a red interaction cross (x). \
 Red clicks happen when you successfully click an interactable object meaning you will do a special action like opening a UI or teleporting. \
-Yellow clicks occur when you click a non interactable game object or click to walk.
+Yellow clicks occur when you walk or click a non-interactable game object.
 ```java
     // Interact with the detected obstacle
-    // Clicking continuously until the Red X animation is detected
+    // Clicking continuously until the red cross (x) animation is detected
     try {
       MovingObject.clickMovingObjectByColourObjUntilRedClick(OBSTACLE_COLOUR, this);
     } catch (Exception e) {
@@ -91,14 +113,18 @@ You can utilise the recent `MovingObject` actions utility to achieve this. \
 The above snippet shows how to treat an error:
 - If the bot continued rather than stopping, it would likely click hundreds of times without being able to progress.
 - Logging errors to the console provides traceability, allowing you to see why it failed rather than the fact that it just failed.
-- Using the `DiscordNotificaion` class, you can send yourself a notification immediately to check out why the bot failed.
+- Using the `DiscordNotification` class, you can send yourself a notification immediately to check out why the bot failed.
 
-## Clicking a Mark of Grace
-We can separate the ACT of clicking the Mark and the DECISION of when to click it. \
-Lets worry about how to click the mark of grace first. \
-Marks of grace are ground items. The plugin highlights the whole tile. \
-If we randomly click the tile -> the bot will inevitably click just outside of the mark of grace whilst still clicking the tile. \
-We solve this by squeezing the click distribution towards the centre of the tile.
+> [!TIP]
+> You should try recovering the situation upon exceptions like this. Call `stop()` to stop the script if recovering the situation fails.
+
+
+### Clicking Marks of Grace
+We can separate the ACT of clicking the Mark of Grace and the DECISION of when to click it. \
+Lets worry about how to click the Mark of Grace first. \
+Marks of Grace are ground items. The plugin highlights the whole tile. \
+If we pick a random point from the tile to click -> the bot may click just outside of the Mark of Grace item whilst still clicking the tile. \
+We solve this by squeezing the click distribution towards the centre of the tile. This is achieved with the `tightness` parameter.
 ```java
   private boolean clickMarkOfGraceIfPresent() {
     BufferedImage gameView = controller().zones().getGameView();
@@ -124,16 +150,16 @@ We solve this by squeezing the click distribution towards the centre of the tile
 ```
 This is almost identical to clicking a normal `ChromaObj`, just with that added `tightness` parameter overload.
 
-## Waiting for XP to Change (State Tracking)
-You can extract the integer value of your Total XP from the screen using ChromaScape's Optical Character Recognition (OCR). \
-In this case it's even simpler since you can call `Minimap.getXp(this);` to get it without any setup.
+### Waiting for XP to Change (State Tracking)
+You can extract the integer value of your Total XP from the screen using ChromaScape's Optical Character Recognition (OCR) functionality. \
+In this specific case you can call `Minimap.getXp(this);` to get it without any further setup.
 
 Because agility obstacles have drastically different animation lengths (a zip-line takes much longer than a small jump), \
-we cannot use a fixed sleep() timer. Instead, we capture the Total XP before clicking the obstacle, \
-and then hold the script in a waiting loop until that XP value increases/changes.
+we cannot use a fixed `waitMillis()` timer. Instead, we capture the Total XP before clicking the obstacle, \
+and then hold the script in a waiting loop until that XP value increments.
 
 We must account for failure. What if the game lags? If the OCR misreads? Or the character gets stuck? \
-If we use a blind while(XP hasn't changed) loop, the bot could hang until it logs out. To prevent this, we introduce a timeout limit.
+If we use a blind `while(XP hasn't changed)` loop, the bot could hang until it logs out. To prevent this, we introduce a timeout limit.
 
 ```java
   @Override
@@ -159,7 +185,7 @@ If we use a blind while(XP hasn't changed) loop, the bot could hang until it log
     }
   }
 ```
-## What if the Obstacle isn't visible...
+### What if the Obstacle isn't visible...
 With Marks of Grace we talked about splitting the Action from the Decision. This should also be true for Obstacles. \
 Create a function that simply checks if the obstacle is visible and returns a boolean based on the outcome.
 ```java
@@ -172,7 +198,7 @@ Create a function that simply checks if the obstacle is visible and returns a bo
 This will help us navigate the events we talked about at the start.
 
 Similarly, lets create a method that makes the bot wait until an obstacle is visible.\
-This will help when we click a Mark of grace and need to wait until it's picked up.
+This will help when we click a Mark of Grace and need to wait until it's picked up.
 ```java
 private void waitForObstacleToAppear() {
     LocalDateTime endTime = LocalDateTime.now().plusSeconds(TIMEOUT_OBSTACLE_APPEAR);
@@ -183,14 +209,16 @@ private void waitForObstacleToAppear() {
 ```
 The implementation closely mirrors `waitUntilXpChange()`.
 
-## Walking back to the Reset Tile and DECIDING when to pick up a Mark of Grace:
-Remember the state when the bot saw nothing and when it only saw a Mark of Grace? (States 3 and 4) \
-Firstly, we need to ensure that there isn't any obstacles visible, then we can branch into two possibilities.
-1. If there is a Mark of Grace (and no obstacle) then we are on the same rooftop as the Mark and should pick it up.
-2. If nothing is Visible -> walk to the reset tile.
-> After everything, we will return to the start of cycle to reset everything as a clean slate rather than trying to click an obstacle immediately.
+### Recovery Logic (Lost State)
+Remember states 3 and 4, when the bot saw nothing and when it only saw a Mark of Grace? \
+Firstly, we need to ensure that there aren't any obstacles visible, after which we can branch into two possibilities.
+1. If there is a Mark of Grace & no obstacle: we are on the same rooftop as the Mark and should pick it up.
+2. If nothing is visible: we are lost and need to walk to the reset tile.
+> After everything, we will return to the start of `cycle()` to reset everything as a clean slate rather than trying to click an obstacle immediately.
 
-The reason we're checking all the edge cases before we click the obstacle is so we can **"Fail fast"** and program **"Defensively"**.
+> [!TIP]
+> The reason we're checking all the edge cases before we click the obstacle is so we can **"Fail fast"** and program **"Defensively"**.
+
 
 ```java
   @Override
@@ -234,8 +262,8 @@ The reason we're checking all the edge cases before we click the obstacle is so 
   }
 ```
 
-## The Final Cycle():
-This is the final Cycle subroutine, which almost mirrors the pseudocode we wrote earlier.
+## Putting It All Together: The Final cycle()
+This is the final `cycle()` subroutine, which almost mirrors the pseudocode we wrote earlier.
 You may also see the full [DemoAgilityScript](https://github.com/StaticSweep/ChromaScape/blob/main/src/main/java/com/chromascape/scripts/DemoAgilityScript.java).
 ```java
   @Override
@@ -293,3 +321,15 @@ You may also see the full [DemoAgilityScript](https://github.com/StaticSweep/Chr
     }
   }
 ```
+
+## Further Reading
+One should strive to design components in the UNIX philosophy. As Doug McIlroy said “Make each program do one thing well.” (Harvard.edu, 2024). For example, tightly coupling the detection of an obstacle to the action of clicking it would restrict the developer from adding further logic without creating mass code duplication or a god object. Adhering to single responsibility principle, which is a core aspect of clean code (Martin, 2008) would allow the developer to create scalable functions that would suit a behaviour tree and or decision model (the `cycle()`). A developer should apply object oriented principles in the spirit of the CUPID principle of composable (CUPID - for joyful code, 2026) to make the code more semantic, to be “intention revealing"; reducing cognitive load in a situation where scope can increase exponentially depending on the environment experienced by the deterministic finite state machine. Whilst considering the bot as a whole can give someone a good big picture, as Torvalds (2006) noted: “Bad programmers worry about the code. Good programmers worry about data structures and their relationships.” Therefore, one must focus on each of the state pipelines (pipelines being another core UNIX component).
+
+### Bibliography
+_CUPID - for joyful code. (2026). CUPID Properties. [online] Available at: https://cupid.dev/properties/ [Accessed 19 Feb. 2026]._
+
+_Martin, R.C., 2008. Clean code: a handbook of agile software craftsmanship. Upper Saddle River, NJ: Prentice Hall._
+
+_Harvard.edu. (2024). Basics of the Unix Philosophy. [online] Available at: https://cscie2x.dce.harvard.edu/hw/ch01s06.html [Accessed 19 Feb. 2026]._
+
+_Torvalds, L. (2006). Re: GPLv3 Position Statement. [online] Lkml.org. Available at: https://lkml.org/lkml/2006/6/27/202 [Accessed 19 Feb. 2026]_
