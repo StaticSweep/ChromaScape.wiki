@@ -332,4 +332,4 @@ _Martin, R.C., 2008. Clean code: a handbook of agile software craftsmanship. Upp
 
 _Harvard.edu. (2024). Basics of the Unix Philosophy. [online] Available at: https://cscie2x.dce.harvard.edu/hw/ch01s06.html [Accessed 19 Feb. 2026]._
 
-_Torvalds, L. (2006). Re: GPLv3 Position Statement. [online] Lkml.org. Available at: https://lkml.org/lkml/2006/6/27/202 [Accessed 19 Feb. 2026]_
+_Torvalds, L. (2006). Re: Licensing and the library version of git. [online] Lwn.net. Available at: https://lwn.net/Articles/193245/ [Accessed 21 Feb. 2026]_
