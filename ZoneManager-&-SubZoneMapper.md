@@ -1,4 +1,4 @@
-The `ZoneManager` is a **domain-level utility**, meaning it combines multiple focused utilities to produce a higher-level, feature-specific function.
+The `ZoneManager` is a **domain-level utility**, meaning it combines multiple other utilities to produce a higher level, feature specific abstraction.
 
 Its purpose is to **dynamically map out key UI zones**, enabling more accurate and efficient detection of colour-based objects and image-based sprites on the game screen.
 
@@ -26,12 +26,12 @@ Its purpose is to **dynamically map out key UI zones**, enabling more accurate a
 ## Notable Outliers
 
 ```java
-controller().zones().getGameView()
+controller().zones().getGameView();
 ```
-Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and is ideal for operations like template matching and colour detection.
+Returns a **cropped `BufferedImage`** of the game view region. This is not always a clean rectangle and therefore the work is done on behalf of the user.
 
 ```java
-controller().zones().getInventorySlots().get(27)
+controller().zones().getInventorySlots().get(27);
 ```
 Returns a **`List<Rectangle>`** representing each inventory slot, indexed 0–27 from **left to right**, then **top to bottom**.
 
