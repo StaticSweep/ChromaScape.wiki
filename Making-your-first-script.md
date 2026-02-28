@@ -4,7 +4,8 @@ Every script in ChromaScape extends BaseScript and implements a looping method c
 
 Feel free to look at the complete `DemoWineScript` in the scripts folder if you get stuck.
 
-**Pro tip!** If you hover over a function/class in intellij, it shows you its documentation (JavaDocs) and usage guidelines (JavaDocs). Take advantage of this if you feel stuck. Our developers have gone to great lengths to ensure that code is well documented.
+> [!TIP]
+>If you hover over a function/class in IntelliJ, it shows you its documentation and usage guidelines (JavaDocs). Take advantage of this if you feel stuck. Our developers have gone to great lengths to ensure that code is well documented.
 > Make sure you've completed the [Requirements](https://github.com/StaticSweep/ChromaScape/wiki/Requirements) section before running your scripts.
 
 # Part 1: Template
@@ -38,12 +39,12 @@ Override the cycle() routine.
   
   @Override
   protected void cycle() {
-    logger.addLog("Hello World!");
+    logger.info("Hello World!");
     waitRandomMillis(80, 100);
   }
 ```
 
-All bot logic should go inside cycle(). This method runs repeatedly until stop() is called.
+All bot logic should go inside `cycle()`. This method runs repeatedly until stop()` is called.
 
 # Part 2 Running the script
 Now that you have a script file ready, we should learn how to access it and run it.
@@ -61,8 +62,6 @@ http://localhost:8080/
 ```
 Once the application loads (may take a minute), you should be greeted with the web UI.
 This is where you'll click a script on the left hand side then click start.
-
-If you've restarted the program, you may also need to refresh the page for it to work.
 
 # Part 3 Clicking an image
 Let's walk though the idea of clicking an image somewhere on screen.
@@ -82,6 +81,7 @@ src/main/resources/images/user
 Because it's loaded as a resource.
 
 You can download sprite/item images from the official OSRS wiki: https://oldschool.runescape.wiki/
+> [!TIP]
 > **For stacked/banked items (that have numbers over it) you need to crop out the top 10 pixels.**
 
 ### 2. Creating the function
@@ -97,69 +97,58 @@ Let's create a function that combines a few utilities to click at a random point
    * @param threshold the openCV threshold to decide if a match exists
    */
   private void clickImage(String imagePath, String speed, double threshold) {
-    try {
-      BufferedImage gameView = controller().zones().getGameView();
-      Point clickLocation = PointSelector.getRandomPointInImage(imagePath, gameView, threshold);
+    BufferedImage gameView = controller().zones().getGameView();
+    Point clickLocation = PointSelector.getRandomPointInImage(imagePath, gameView, threshold);
 
-      if (clickLocation == null) {
-        logger.error("clickImage click location is null");
-        stop();
-      }
-
-      controller().mouse().moveTo(clickLocation, speed);
-      controller().mouse().leftClick();
-      logger.info("Clicked on image at {}", clickLocation);
-
-    } catch (Exception e) {
-      logger.error("clickImage failed: {}", e.getMessage());
+    if (clickLocation == null) {
+      logger.error("clickImage click location is null");
       stop();
     }
+
+    controller().mouse().moveTo(clickLocation, speed);
+
+    controller().mouse().leftClick();
+    logger.info("Clicked on image at {}", clickLocation);
   }
 ```
-- This example shows you how to get zones from the ZoneManager.
-- Specifically the gameView is stored as a buffered image because of its complex shape. Other zones are automatically rectangles.
-- If a zone is a `Rectangle` you will need to call `BufferedImage img = ScreenManager.captureZone(Rectangle zone);` to save it as a buffered image.
+- This example shows you how to get zones from the ZoneManager (`controller().zones()`).
+- The gameView specifically, is stored as a `BufferedImage` because of its complex shape. Other zones are automatically rectangles.
+- If a zone is a `Rectangle` you will need to call `BufferedImage img = ScreenManager.captureZone(Rectangle zone);` to save it as a `BufferedImage`.
 - The Threshold is used when the program looks for an image on the screen, a lower threshold means that the match needs to be more accurate. A threshold of `0.05` is often preferred, with the maximum being `0.15`
-- You can see how the stateful utility `mouse` must be accessed through the controller `controller().mouse().leftClick();`
-
-> **Exceptions aren't added to the BaseScript because they're caught locally, when there is an exception you must catch it to avoid changing the BaseScript.**
+- You can see how the stateful utility `mouse()` must be accessed through the controller: `controller().mouse().leftClick();`
 
 # Part 4 Clicking a colour
 In this example we will assume there is a purple object on screen that we must click.
 
 **EXAMPLES: Highlighting a bank object or NPC purple, using RuneLite's highlight feature (shift + right click)**
+>[!TIP]
+> Learn more about how to use the [Colour Picker utility](https://github.com/StaticSweep/ChromaScape/wiki/Colour-picker), to be able to save colours for the framework to see.
 
 ```java
   /**
    * Attempts to locate and click the purple bank object within the game view. It searches for
-   * purple contours, then clicks a randomly distributed point inside the contour,
+   * purple contours, then clicks a randomly distributed point inside the contour bounding box,
    * retrying up to a maximum number of attempts. Logs failures and stops the script if unable to
    * click successfully.
    */
   private void clickBank() {
-    Point clickLocation = new Point();
-    try {
-      clickLocation =
-          PointSelector.getRandomPointInColour(
-              controller().zones().getGameView(), "Purple", MAX_ATTEMPTS);
-    } catch (Exception e) {
-      logger.error("Failed while generating bank click location: {}", String.valueOf(e));
-      stop();
-    }
+    // Use the PointSelector to get a random point within the nearest object of a specific colour within the gameView
+    Point clickLocation =
+        PointSelector.getRandomPointInColour(
+            controller().zones().getGameView(), "Cyan", MAX_ATTEMPTS);
 
+    // Check if the Point was found correctly
     if (clickLocation == null) {
       logger.error("clickBank click location is null");
       stop();
     }
 
-    try {
-      controller().mouse().moveTo(clickLocation, "medium");
-      controller().mouse().leftClick();
-      logger.info("Clicked on purple bank object at {}", clickLocation);
-    } catch (Exception e) {
-      logger.error(e.getMessage());
-      stop();
-    }
+    // Click the point
+    controller().mouse().moveTo(clickLocation, "medium");
+    controller().mouse().leftClick();
+
+    // Use the logger to tell the user
+    logger.info("Clicked on purple bank object at {}", clickLocation);
   }
 ```
 
@@ -193,25 +182,25 @@ Let's use inventory slots as an example.
    * @param slot the index of the inventory slot to click (0-27)
    * @param speed the speed that the mouse moves to click the image
    */
-  private void clickInventSlot(int slot, String speed) {
-    try {
-      Rectangle boundingBox = controller().zones().getInventorySlots().get(slot);
-      if (boundingBox == null || boundingBox.isEmpty()) {
-        logger.addLog("Inventory slot " + slot + " not found.");
-        stop();
-        return;
-      }
+  private void clickInvSlot(int slot, String speed) {
+    Rectangle boundingBox = controller().zones().getInventorySlots().get(slot);
+    if (boundingBox == null || boundingBox.isEmpty()) {
+      logger.info("Inventory slot {} not found.", slot);
+      stop();
+      return;
+    }
 
-      Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
+    Point clickLocation = ClickDistribution.generateRandomPoint(boundingBox);
 
-      controller().mouse().moveTo(clickLocation, speed);
-      controller().mouse().leftClick();
-      logger.addLog("Clicked inventory slot " + slot + " at " + clickLocation);
-
-    } catch (Exception e) {
-      logger.addLog("clickInventSlot failed: " + e.getMessage());
+    if (clickLocation == null) {
+      logger.error("clickInventSlot click location is null");
       stop();
     }
+
+    controller().mouse().moveTo(clickLocation, speed);
+
+    controller().mouse().leftClick();
+    logger.info("Clicked inventory slot {} at {}", slot, clickLocation);
   }
 ```
 This function clicks any inventory slot you want, given the number of the slot and the speed of the mouse.
