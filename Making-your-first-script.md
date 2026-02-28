@@ -1,3 +1,21 @@
+## Table of Contents
+- [Preamble](#preamble)
+- [Part 1: Template](#part-1-template)
+  - [1. File placement](#1-file-placement)
+  - [2. Creating the class](#2-creating-the-class)
+  - [3. The Logger](#3-the-logger)
+  - [4. Bot logic](#4-bot-logic)
+- [Part 2: Running the script](#part-2-running-the-script)
+  - [1. The entry point](#1-the-entry-point)
+  - [2. Accessing the UI](#2-accessing-the-ui)
+- [Part 3: Clicking an image](#part-3-clicking-an-image)
+  - [1. Accessing a saved image](#1-accessing-a-saved-image)
+  - [2. Creating the function](#2-creating-the-function)
+- [Part 4: Clicking a colour](#part-4-clicking-a-colour)
+- [Part 5: Keypresses](#part-5-keypresses)
+- [Part 6: Clicking a Rectangle](#part-6-clicking-a-rectangle)
+- [The finished product](#the-finished-product)
+## Preamble
 For this we'll use the example demo script `DemoWineScript`.
 
 Every script in ChromaScape extends BaseScript and implements a looping method called cycle(). The web UI automatically detects and lists any classes you create in the scripts package.
