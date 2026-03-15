@@ -1,6 +1,6 @@
 ## Welcome to the ChromaScape wiki!
 
-This project prioritizes code clarity, customizability, and full user control -> offering an alternative to bloated or closed source clients. It also serves as a practical way to learn and apply essential programming principles such as object-oriented design, dependency injection, the single responsibility principle, and more.
+This project prioritizes code clarity, customizability, and full user control -> offering an alternative to bloated or closed source clients. It also serves as a practical way to learn and apply essential programming principles such as object oriented design, dependency injection, the single responsibility principle, and more.
 
 ---
 
