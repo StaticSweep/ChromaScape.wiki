@@ -38,12 +38,20 @@ Java(TM) SE Runtime Environment ...
 
 ## Installation
 
-### Clone the Repository
+1. Open Git Bash
+> The same app we just installed
 
-1. Open a terminal, command prompt, or Git Bash.
-2. Navigate to your desired installation directory.
-3. Clone the ChromaScape repository:
+2. Make a repos folder to hold all the repositories you clone from GitHub
+```bash
+mkdir repos
+```
 
+3. Navigate into the folder
+```bash
+cd repos
+```
+
+4. Clone the Repository
 ```bash
 git clone https://github.com/StaticSweep/ChromaScape.git
 ```
@@ -54,8 +62,8 @@ git clone https://github.com/StaticSweep/ChromaScape.git
 
 1. Open the cloned project directory in **IntelliJ IDEA**.
 2. If prompted, import the project as a **Gradle project**.
-3. Allow IntelliJ to complete indexing and dependency resolution.
-> Indexing may take a while, feel free to make a coffee
+3. Allow IntelliJ to complete indexing and gradle to load dependencies.
+> Indexing may take a while, feel free to make a coffee...
 
 ---
 
@@ -67,9 +75,9 @@ ChromaScape includes a utility script to prepare the computer vision templates r
 
 1. Navigate to the project root directory (the same level as `/src`).
 2. Locate the `CVTemplates.bat` file.
-3. Execute the script by double-clicking `CVTemplates.bat`.
+3. Execute the script by double clicking `CVTemplates.bat`.
 
-This process will generate the necessary template files for ChromaScape's visual recognition system.
+This process will generate the necessary template files for ChromaScape.
 > Ensure that you wait for all the files to be downloaded.
 
 ---
