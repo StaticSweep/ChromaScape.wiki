@@ -171,7 +171,7 @@ In this example we will assume there is a purple object on screen that we must c
 ```
 
 # Part 5 Keypresses
-More information on specific event ID's can be found in the `VirtualKeyboardUtils` class.
+More information on Java KeyCodes can be found in the `VirtualKeyboardUtils` class, or hover over the method names in your IDE.
 
 ```java
   /**
@@ -179,9 +179,9 @@ More information on specific event ID's can be found in the `VirtualKeyboardUtil
    * keyboard controller.
    */
   private void pressEscape() {
-    controller().keyboard().sendModifierKey(401, "esc");
+    controller().keyboard().sendKeyDown(KeyEvent.VK_ESCAPE);
     waitRandomMillis(80, 100);
-    controller().keyboard().sendModifierKey(402, "esc");
+    controller().keyboard().sendKeyRelease(KeyEvent.VK_ESCAPE);
   }
 ```
 
